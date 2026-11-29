@@ -1,0 +1,53 @@
+{
+  "persona_id": "persona-02",
+  "label": "Salaried with HRA, 80C maxed, 80D - regime comparison decides",
+  "intake_mode": "documents",
+  "expected_terminal_state": "completed_worksheet",
+  "expected_form": "ITR-1",
+
+  "form_16": {
+    "employer_name": "Vindhya Analytics Ltd",
+    "employer_tan": "MUM98765B",
+    "employer_pan": "ABVCA9876H",
+    "employee_name": "Arjun Rao",
+    "employee_pan": "BRPKA2109L",
+    "assessment_year": "2026-27",
+    "period": "01-Apr-2025 to 31-Mar-2026",
+
+    "gross_salary": 1250000.00,
+    "exemptions_section_10": 180000.00,
+    "hra_exemption": 180000.00,
+    "standard_deduction": 50000.00,
+    "professional_tax": 2400.00,
+    "income_from_salary": 1017600.00,
+
+    "deduction_80c": 150000.00,
+    "deduction_80d": 25000.00,
+    "deduction_80ccd1b": 50000.00,
+    "total_chapter_via": 225000.00,
+
+    "total_income": 792600.00,
+    "tax_on_total_income": 71020.00,
+    "rebate_87a": 0.00,
+    "cess": 2841.00,
+    "tds": 73861.00
+  },
+
+  "questionnaire": {
+    "date_of_birth": "1988-11-02",
+    "salary_only": true,
+    "number_of_employers": 1,
+    "number_of_house_properties": 0,
+    "city_type_for_hra": "metro",
+    "rent_paid": 300000,
+    "home_loan_principal": 0,
+    "home_loan_interest": 0,
+    "sold_shares_mf_property": false,
+    "business_or_freelance": false,
+    "foreign_assets_or_income": false,
+    "director_in_company": false,
+    "unlisted_equity_shares": false,
+    "resident_status": "Resident",
+    "agricultural_income": 0
+  }
+}

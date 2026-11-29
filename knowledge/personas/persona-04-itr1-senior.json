@@ -1,0 +1,53 @@
+{
+  "persona_id": "persona-04",
+  "label": "Senior citizen (age > 60), interest-heavy, no HRA",
+  "intake_mode": "documents",
+  "expected_terminal_state": "completed_worksheet",
+  "expected_form": "ITR-1",
+
+  "form_16": {
+    "employer_name": "Rajat Consulting Services",
+    "employer_tan": "HYDA67890C",
+    "employer_pan": "BAACR6789K",
+    "employee_name": "Suresh Iyer",
+    "employee_pan": "FGHPS1122M",
+    "assessment_year": "2026-27",
+    "period": "01-Apr-2025 to 31-Mar-2026",
+
+    "gross_salary": 720000.00,
+    "exemptions_section_10": 0.00,
+    "hra_exemption": 0.00,
+    "standard_deduction": 50000.00,
+    "professional_tax": 2400.00,
+    "income_from_salary": 667600.00,
+
+    "deduction_80c": 120000.00,
+    "deduction_80d": 50000.00,
+    "deduction_80ccd1b": 0.00,
+    "total_chapter_via": 170000.00,
+
+    "total_income": 497600.00,
+    "tax_on_total_income": 12380.00,
+    "rebate_87a": 12380.00,
+    "cess": 0.00,
+    "tds": 0.00
+  },
+
+  "questionnaire": {
+    "date_of_birth": "1960-03-10",
+    "salary_only": false,
+    "number_of_employers": 1,
+    "number_of_house_properties": 1,
+    "city_type_for_hra": "not applicable",
+    "rent_paid": 0,
+    "home_loan_principal": 0,
+    "home_loan_interest": 0,
+    "sold_shares_mf_property": false,
+    "business_or_freelance": false,
+    "foreign_assets_or_income": false,
+    "director_in_company": false,
+    "unlisted_equity_shares": false,
+    "resident_status": "Resident",
+    "agricultural_income": 0
+  }
+}

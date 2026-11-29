@@ -1,0 +1,24 @@
+# OS
+.DS_Store
+Thumbs.db
+
+# Editors
+.vscode/
+.idea/
+
+# Python (build-time helpers excluded from the repo)
+__pycache__/
+*.pyc
+
+# Node
+node_modules/
+*.log
+
+# UiPath local debug state (never commit)
+userProfile/
+*.debug_overwrites.json
+.scan-*/
+
+# Local artifacts
+dist/
+*.zip

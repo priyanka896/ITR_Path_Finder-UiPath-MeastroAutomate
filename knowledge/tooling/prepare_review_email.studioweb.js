@@ -1,0 +1,91 @@
+// @ts-nocheck
+// ============================================================================
+// ITR Pathfinder — prepare_review_email
+// ============================================================================
+// Wraps the LLM-generated review outcome message in an HTML email body,
+// appends the Form 16 summary table and the reviewer's notes block, then
+// returns { subject, body_html, to } for the Gmail Send Email node.
+//
+// Reflect.get is used throughout so Studio Web's checker doesn't flag the
+// `|| {}` fallbacks (type `{}` has no inferred properties under strict mode).
+// Runtime behaviour is identical to dot access.
+// ============================================================================
+
+const payload = ($vars.build_review_email_payload && $vars.build_review_email_payload.output) || {};
+const composedOut = ($vars.compose_review_email_content && $vars.compose_review_email_content.output) || {};
+const composedText = Reflect.get(composedOut, 'text') || Reflect.get(composedOut, 'content') || '';
+const validateOut = ($vars.validate_inputs && $vars.validate_inputs.output) || {};
+const recipient = Reflect.get(validateOut, 'recipient_email') || '';
+
+const decision = String(Reflect.get(payload, 'decision') || 'reject');
+
+// Header colour per outcome: green=approve, amber=corrections, red=reject
+const headerColor = decision === 'approve' ? '#16a34a' :
+                    decision === 'approve_with_corrections' ? '#d97706' :
+                    '#dc2626';
+
+const subjectPrefix = decision === 'approve' ? 'Reviewed and approved' :
+                      decision === 'approve_with_corrections' ? 'Approved with corrections' :
+                      'Form 16 could not be validated';
+
+const subject = 'ITR Pathfinder · ' + subjectPrefix + ' · ' + (Reflect.get(payload, 'assessment_year') || 'AY 2026-27');
+
+// Convert LLM markdown-ish output to minimal HTML (paragraphs + inline emph)
+function mdToHtml(md) {
+  if (!md) return '';
+  const esc = String(md)
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;');
+  const paragraphs = esc.split(/\n{2,}/).map(function (p) {
+    const withBreaks = p.replace(/\n/g, '<br>');
+    const bolded = withBreaks.replace(/\*\*([^*]+)\*\*/g, '<strong>$1</strong>');
+    const italicised = bolded.replace(/(^|[^*])\*([^*]+)\*(?!\*)/g, '$1<em>$2</em>');
+    return '<p style="margin: 0 0 14px; line-height: 1.55; color: #1f2937;">' + italicised + '</p>';
+  });
+  return paragraphs.join('\n');
+}
+
+// Form 16 table
+const rawRows = Reflect.get(payload, 'summary_rows');
+const rows = Array.isArray(rawRows) ? rawRows : [];
+const tableRowsHtml = rows.map(function (r) {
+  return '<tr>' +
+    '<td style="padding: 8px 12px; border-bottom: 1px solid #e5e7eb; color: #374151;">' + (Reflect.get(r, 'label') || '') + '</td>' +
+    '<td style="padding: 8px 12px; border-bottom: 1px solid #e5e7eb; color: #111827; text-align: right; font-variant-numeric: tabular-nums;">' + (Reflect.get(r, 'value') || '') + '</td>' +
+    '</tr>';
+}).join('');
+
+const rawComments = Reflect.get(payload, 'reviewer_comments');
+const reviewerNote = (rawComments && rawComments !== '(No reviewer notes provided.)')
+  ? '<div style="margin: 20px 0; padding: 14px 16px; background: #f9fafb; border-left: 3px solid ' + headerColor + '; border-radius: 4px;">' +
+    '<div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.05em; color: #6b7280; margin-bottom: 6px;">Reviewer notes</div>' +
+    '<div style="color: #1f2937; line-height: 1.55;">' + String(rawComments).replace(/</g, '&lt;') + '</div>' +
+    '</div>'
+  : '';
+
+const body_html =
+'<!DOCTYPE html><html><body style="margin:0; padding:24px; background:#f3f4f6; font-family: -apple-system, BlinkMacSystemFont, \'Segoe UI\', Roboto, sans-serif;">' +
+  '<div style="max-width: 640px; margin: 0 auto; background: #ffffff; border-radius: 10px; overflow: hidden; box-shadow: 0 1px 3px rgba(0,0,0,0.06);">' +
+    '<div style="background: ' + headerColor + '; padding: 20px 28px; color: #ffffff;">' +
+      '<div style="font-size: 12px; text-transform: uppercase; letter-spacing: 0.08em; opacity: 0.85;">ITR Pathfinder · Manual review complete</div>' +
+      '<div style="font-size: 20px; font-weight: 600; margin-top: 4px;">' + (Reflect.get(payload, 'decision_human') || 'Review outcome') + '</div>' +
+    '</div>' +
+    '<div style="padding: 24px 28px;">' +
+      mdToHtml(composedText) +
+      reviewerNote +
+      '<div style="margin: 24px 0 8px; font-size: 13px; text-transform: uppercase; letter-spacing: 0.06em; color: #6b7280;">What ITR Pathfinder read from your Form 16</div>' +
+      '<table style="width: 100%; border-collapse: collapse; font-size: 14px; margin-top: 8px;">' + tableRowsHtml + '</table>' +
+      '<div style="margin-top: 28px; padding-top: 16px; border-top: 1px solid #e5e7eb; font-size: 12px; color: #6b7280; line-height: 1.5;">' +
+        'Generated by ITR Pathfinder — automated via UiPath Maestro Automate. ' +
+        'This email is for the taxpayer named above. If you received it in error, please disregard.' +
+      '</div>' +
+    '</div>' +
+  '</div>' +
+'</body></html>';
+
+return {
+  to: recipient,
+  subject: subject,
+  body_html: body_html
+};

@@ -1,0 +1,53 @@
+{
+  "persona_id": "persona-05",
+  "label": "First-time filer, fresh graduate, modest income, no deductions claimed",
+  "intake_mode": "documents",
+  "expected_terminal_state": "completed_worksheet",
+  "expected_form": "ITR-1",
+
+  "form_16": {
+    "employer_name": "Nova Dynamics India Pvt Ltd",
+    "employer_tan": "PNEA11223D",
+    "employer_pan": "AANCN1122R",
+    "employee_name": "Karthik Menon",
+    "employee_pan": "JKLPM3344N",
+    "assessment_year": "2026-27",
+    "period": "01-Jul-2025 to 31-Mar-2026",
+
+    "gross_salary": 480000.00,
+    "exemptions_section_10": 0.00,
+    "hra_exemption": 0.00,
+    "standard_deduction": 50000.00,
+    "professional_tax": 1800.00,
+    "income_from_salary": 428200.00,
+
+    "deduction_80c": 0.00,
+    "deduction_80d": 0.00,
+    "deduction_80ccd1b": 0.00,
+    "total_chapter_via": 0.00,
+
+    "total_income": 428200.00,
+    "tax_on_total_income": 8910.00,
+    "rebate_87a": 8910.00,
+    "cess": 0.00,
+    "tds": 0.00
+  },
+
+  "questionnaire": {
+    "date_of_birth": "2003-01-15",
+    "salary_only": true,
+    "number_of_employers": 1,
+    "number_of_house_properties": 0,
+    "city_type_for_hra": "non-metro",
+    "rent_paid": 60000,
+    "home_loan_principal": 0,
+    "home_loan_interest": 0,
+    "sold_shares_mf_property": false,
+    "business_or_freelance": false,
+    "foreign_assets_or_income": false,
+    "director_in_company": false,
+    "unlisted_equity_shares": false,
+    "resident_status": "Resident",
+    "agricultural_income": 0
+  }
+}

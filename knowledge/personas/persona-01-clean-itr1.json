@@ -1,0 +1,53 @@
+{
+  "persona_id": "persona-01",
+  "label": "Clean ITR-1, one employer, bank interest",
+  "intake_mode": "documents",
+  "expected_terminal_state": "completed_worksheet",
+  "expected_form": "ITR-1",
+
+  "form_16": {
+    "employer_name": "ACME Software Services Pvt Ltd",
+    "employer_tan": "DELA12345G",
+    "employer_pan": "AABCA1234A",
+    "employee_name": "Riya Kumar",
+    "employee_pan": "ABCPK5678Q",
+    "assessment_year": "2026-27",
+    "period": "01-Apr-2025 to 31-Mar-2026",
+
+    "gross_salary": 850000.00,
+    "exemptions_section_10": 120000.00,
+    "hra_exemption": 108000.00,
+    "standard_deduction": 50000.00,
+    "professional_tax": 2400.00,
+    "income_from_salary": 677600.00,
+
+    "deduction_80c": 150000.00,
+    "deduction_80d": 25000.00,
+    "deduction_80ccd1b": 0.00,
+    "total_chapter_via": 175000.00,
+
+    "total_income": 502600.00,
+    "tax_on_total_income": 13130.00,
+    "rebate_87a": 13130.00,
+    "cess": 0.00,
+    "tds": 0.00
+  },
+
+  "questionnaire": {
+    "date_of_birth": "1996-04-15",
+    "salary_only": true,
+    "number_of_employers": 1,
+    "number_of_house_properties": 0,
+    "city_type_for_hra": "metro",
+    "rent_paid": 240000,
+    "home_loan_principal": 0,
+    "home_loan_interest": 0,
+    "sold_shares_mf_property": false,
+    "business_or_freelance": false,
+    "foreign_assets_or_income": false,
+    "director_in_company": false,
+    "unlisted_equity_shares": false,
+    "resident_status": "Resident",
+    "agricultural_income": 0
+  }
+}

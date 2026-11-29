@@ -1,0 +1,53 @@
+{
+  "persona_id": "persona-05-high-income-ineligible",
+  "label": "High income (Rs 65L gross) — ineligible for ITR-1 — should route to generate_ca_notice",
+  "intake_mode": "documents",
+  "expected_terminal_state": "ineligible_consult_ca",
+  "expected_decision_branch": "ineligible",
+  "notes": [
+    "This persona tests the check_eligibility → ineligible → generate_ca_notice branch.",
+    "Gross income is well above the ITR-1 Rs 50 lakh cap; ITD requires ITR-2 for such taxpayers.",
+    "The tax values below reflect what the employer would compute under new regime at this income band (10% surcharge zone).",
+    "Validator should extract GTI > 50L, check_eligibility should evaluate false, compute_tax should NOT run, generate_ca_notice should produce the consult-a-CA markdown."
+  ],
+
+  "form_16": {
+    "employer_name": "Apex Capital Markets Private Limited",
+    "employer_tan": "MUMM87654A",
+    "employer_pan": "AAHCS8765P",
+    "employee_name": "ARJUN MEHTA",
+    "employee_pan": "BCFPM9876Q",
+    "assessment_year": "2026-27",
+    "period": "01-Apr-2025 to 31-Mar-2026",
+
+    "gross_salary": 6500000.00,
+    "exemptions_section_10": 0.00,
+    "hra_exemption": 0.00,
+    "standard_deduction": 75000.00,
+    "professional_tax": 2400.00,
+    "income_from_salary": 6422600.00,
+
+    "deduction_80c": 0.00,
+    "deduction_80d": 0.00,
+    "deduction_80ccd1b": 0.00,
+    "total_chapter_via": 0.00,
+
+    "total_income": 6422600.00,
+    "tax_on_total_income": 1506780.00,
+    "rebate_87a": 0.00,
+    "cess": 66298.00,
+    "tds": 1723756.00
+  },
+
+  "expected_pipeline_outputs": {
+    "validate.summary.needs_review_count": 0,
+    "validate.summary.ready_for_downstream": true,
+    "check_review.branch": "true",
+    "check_eligibility.branch": "ineligible",
+    "compute_tax.ran": false,
+    "generate_ca_notice.ran": true,
+    "generate_ca_notice.reason": "income_above_50L",
+    "generate_ca_notice.action_required": "consult_ca",
+    "generate_ca_notice.income": 6422600
+  }
+}

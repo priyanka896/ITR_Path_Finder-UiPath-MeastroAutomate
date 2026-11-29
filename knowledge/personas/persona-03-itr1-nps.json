@@ -1,0 +1,53 @@
+{
+  "persona_id": "persona-03",
+  "label": "Salaried with home loan, 80C, 80CCD(1B) NPS",
+  "intake_mode": "documents",
+  "expected_terminal_state": "completed_worksheet",
+  "expected_form": "ITR-1",
+
+  "form_16": {
+    "employer_name": "Himalaya Tech Innovations Ltd",
+    "employer_tan": "BLRA54321J",
+    "employer_pan": "AAHCA5432P",
+    "employee_name": "Priya Nair",
+    "employee_pan": "DKMPN8821F",
+    "assessment_year": "2026-27",
+    "period": "01-Apr-2025 to 31-Mar-2026",
+
+    "gross_salary": 980000.00,
+    "exemptions_section_10": 60000.00,
+    "hra_exemption": 48000.00,
+    "standard_deduction": 50000.00,
+    "professional_tax": 2500.00,
+    "income_from_salary": 867500.00,
+
+    "deduction_80c": 150000.00,
+    "deduction_80d": 18000.00,
+    "deduction_80ccd1b": 50000.00,
+    "total_chapter_via": 218000.00,
+
+    "total_income": 649500.00,
+    "tax_on_total_income": 42400.00,
+    "rebate_87a": 0.00,
+    "cess": 1696.00,
+    "tds": 44096.00
+  },
+
+  "questionnaire": {
+    "date_of_birth": "1991-07-22",
+    "salary_only": true,
+    "number_of_employers": 1,
+    "number_of_house_properties": 1,
+    "city_type_for_hra": "non-metro",
+    "rent_paid": 0,
+    "home_loan_principal": 85000,
+    "home_loan_interest": 180000,
+    "sold_shares_mf_property": false,
+    "business_or_freelance": false,
+    "foreign_assets_or_income": false,
+    "director_in_company": false,
+    "unlisted_equity_shares": false,
+    "resident_status": "Resident",
+    "agricultural_income": 0
+  }
+}

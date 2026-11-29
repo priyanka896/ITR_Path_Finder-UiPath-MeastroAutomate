@@ -1,0 +1,187 @@
+{
+  "$schema": "./itr_rules.schema.json",
+  "assessment_year": "2026-27",
+  "financial_year": "2025-26",
+  "effective_from": "2025-04-01",
+  "rules_version": "1.0.0",
+  "last_reviewed": "2026-11-22",
+  "sources": [
+    {
+      "ref": "FINANCE_ACT_2025",
+      "citation": "Finance Act 2025 — amendments to section 115BAC and First Schedule",
+      "url": "https://incometaxindia.gov.in/Pages/acts/finance-act.aspx"
+    },
+    {
+      "ref": "SECTION_87A",
+      "citation": "Income-tax Act, section 87A rebate",
+      "url": "https://incometaxindia.gov.in/pages/acts/income-tax-act.aspx"
+    },
+    {
+      "ref": "SECTION_288B",
+      "citation": "Income-tax Act, section 288B — rounding off to nearest ten rupees",
+      "url": "https://incometaxindia.gov.in/pages/acts/income-tax-act.aspx"
+    }
+  ],
+  "notes": [
+    "AY 2026-27 means income earned during FY 2025-26 (01-Apr-2025 to 31-Mar-2026).",
+    "New regime (Section 115BAC) is the default unless the taxpayer opts for old regime.",
+    "All amounts are in INR. Rounding to nearest Rs 10 applies to final tax payable per section 288B.",
+    "Surcharge marginal relief applies per First Schedule proviso — ensures incremental income does not cause more tax than the income increase itself."
+  ],
+
+  "regimes": {
+    "new": {
+      "code": "new",
+      "label": "New Regime (Section 115BAC) — Default",
+      "section_reference": "115BAC",
+      "self_occupied_interest_24b_allowed": false,
+      "self_occupied_interest_24b_cap": 0,
+      "slabs": [
+        { "from": 0,        "to": 400000,     "rate": 0.00 },
+        { "from": 400000,   "to": 800000,     "rate": 0.05 },
+        { "from": 800000,   "to": 1200000,    "rate": 0.10 },
+        { "from": 1200000,  "to": 1600000,    "rate": 0.15 },
+        { "from": 1600000,  "to": 2000000,    "rate": 0.20 },
+        { "from": 2000000,  "to": 2400000,    "rate": 0.25 },
+        { "from": 2400000,  "to": null,       "rate": 0.30 }
+      ],
+      "standard_deduction_salaried": 75000,
+      "rebate_87a": {
+        "taxable_income_cap": 1200000,
+        "max_rebate": 60000,
+        "marginal_relief": true,
+        "description": "Rebate applies when taxable income is at or below Rs 12,00,000. Effective zero tax up to Rs 12,75,000 for salaried taxpayers after standard deduction. Marginal relief ensures income just above 12L does not jump suddenly."
+      },
+      "surcharge": [
+        { "from": 5000000,   "to": 10000000,   "rate": 0.10 },
+        { "from": 10000000,  "to": 20000000,   "rate": 0.15 },
+        { "from": 20000000,  "to": null,       "rate": 0.25 }
+      ],
+      "surcharge_marginal_relief": true,
+      "deductions_allowed": [
+        "80CCD(2) — Employer NPS contribution (up to 14% of basic salary for govt, 10% for non-govt)",
+        "80CCH — Agniveer Corpus Fund contribution",
+        "Standard deduction on salaries"
+      ],
+      "deductions_disallowed": [
+        "80C, 80D, 80E, 80G, 80TTA, 80TTB, 80CCD(1), 80CCD(1B), 24(b) home loan interest (self-occupied), HRA, LTA, most Chapter VI-A sections"
+      ]
+    },
+
+    "old": {
+      "code": "old",
+      "label": "Old Regime",
+      "section_reference": "Normal provisions pre-115BAC",
+      "self_occupied_interest_24b_allowed": true,
+      "self_occupied_interest_24b_cap": 200000,
+      "slabs_by_age_group": {
+        "below_60": [
+          { "from": 0,        "to": 250000,     "rate": 0.00 },
+          { "from": 250000,   "to": 500000,     "rate": 0.05 },
+          { "from": 500000,   "to": 1000000,    "rate": 0.20 },
+          { "from": 1000000,  "to": null,       "rate": 0.30 }
+        ],
+        "senior_60_to_79": [
+          { "from": 0,        "to": 300000,     "rate": 0.00 },
+          { "from": 300000,   "to": 500000,     "rate": 0.05 },
+          { "from": 500000,   "to": 1000000,    "rate": 0.20 },
+          { "from": 1000000,  "to": null,       "rate": 0.30 }
+        ],
+        "super_senior_80_plus": [
+          { "from": 0,        "to": 500000,     "rate": 0.00 },
+          { "from": 500000,   "to": 1000000,    "rate": 0.20 },
+          { "from": 1000000,  "to": null,       "rate": 0.30 }
+        ]
+      },
+      "standard_deduction_salaried": 50000,
+      "rebate_87a": {
+        "taxable_income_cap": 500000,
+        "max_rebate": 12500,
+        "marginal_relief": false,
+        "description": "Rebate of up to Rs 12,500 when taxable income is at or below Rs 5,00,000. No marginal relief — a rupee over 5L removes the rebate entirely."
+      },
+      "surcharge": [
+        { "from": 5000000,   "to": 10000000,   "rate": 0.10 },
+        { "from": 10000000,  "to": 20000000,   "rate": 0.15 },
+        { "from": 20000000,  "to": 50000000,   "rate": 0.25 },
+        { "from": 50000000,  "to": null,       "rate": 0.37 }
+      ],
+      "surcharge_marginal_relief": true,
+      "deductions_allowed": [
+        "80C up to 1,50,000 (LIC, PPF, ELSS, principal repayment, tuition, etc.)",
+        "80D — medical insurance premium, slab-based by age",
+        "80CCD(1) — employee NPS contribution (within 80C overall cap)",
+        "80CCD(1B) — additional NPS Rs 50,000",
+        "80CCD(2) — employer NPS",
+        "80E — education loan interest (full amount, no cap, 8-year limit)",
+        "80G — donations",
+        "80TTA / 80TTB — savings account interest",
+        "24(b) — home loan interest on self-occupied up to Rs 2,00,000",
+        "HRA exemption under section 10(13A)",
+        "LTA under section 10(5)",
+        "Standard deduction on salaries"
+      ]
+    }
+  },
+
+  "cess": {
+    "code": "health_and_education",
+    "label": "Health and Education Cess",
+    "rate": 0.04,
+    "applied_on": "tax_plus_surcharge",
+    "both_regimes": true
+  },
+
+  "rounding": {
+    "section": "288B",
+    "method": "nearest_10",
+    "applies_to": [
+      "final_tax_payable",
+      "refund"
+    ],
+    "description": "Final tax amount is rounded off to the nearest multiple of Rs 10. If the amount contains 5 or more in the tens place, round up; else round down."
+  },
+
+  "deduction_caps_old_regime": {
+    "80C": 150000,
+    "80CCC": 150000,
+    "80CCD_1": 150000,
+    "80CCD_1B_additional": 50000,
+    "80C_80CCC_80CCD1_combined_cap": 150000,
+
+    "80D_self_family_below_60": 25000,
+    "80D_parents_below_60": 25000,
+    "80D_self_family_below_60_parents_60_plus": 75000,
+    "80D_self_60_plus_parents_60_plus": 100000,
+
+    "80E_cap": null,
+    "80E_year_limit": 8,
+
+    "80CCD_2_max_pct_of_salary_private": 0.10,
+    "80CCD_2_max_pct_of_salary_govt": 0.14,
+
+    "24b_self_occupied_cap": 200000,
+    "24b_let_out_cap": null,
+
+    "section_10_13A_hra_computation": "min(actual_hra_received, rent_paid - 10%_of_basic, 50%_of_basic_metro_or_40%_non_metro)",
+    "metro_cities": ["Delhi", "Mumbai", "Kolkata", "Chennai"]
+  },
+
+  "age_groups": {
+    "below_60": {
+      "min_age_years": 0,
+      "max_age_years": 59,
+      "basic_exemption_old_regime": 250000
+    },
+    "senior_60_to_79": {
+      "min_age_years": 60,
+      "max_age_years": 79,
+      "basic_exemption_old_regime": 300000
+    },
+    "super_senior_80_plus": {
+      "min_age_years": 80,
+      "max_age_years": null,
+      "basic_exemption_old_regime": 500000
+    }
+  }
+}

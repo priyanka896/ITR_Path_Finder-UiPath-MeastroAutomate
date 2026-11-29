@@ -1,0 +1,126 @@
+{
+  "title": "Additional Details — Deductions & Eligibility",
+  "description": "Help us complete your tax picture. Form 16 only shows employer-verified items. Answer these 5 questions so we route you correctly, then add any deductions you paid outside of what your employer verified.",
+  "fields": [
+    {
+      "id": "section_1_intro",
+      "type": "string",
+      "label": "Section 1 — ITR-1 Eligibility Check",
+      "direction": "input",
+      "value": {
+        "kind": "literal",
+        "value": "ITR-1 is only for simple salaried filers. If you have ANY of the below, your case needs ITR-2 or ITR-3 and you should consult a CA. Please answer honestly."
+      }
+    },
+    {
+      "id": "has_capital_gains",
+      "type": "boolean",
+      "label": "Did you sell any shares, mutual funds, or property in FY 2025-26? (Y/N)",
+      "direction": "output",
+      "variable": "vars.has_capital_gains"
+    },
+    {
+      "id": "has_business_income",
+      "type": "boolean",
+      "label": "Do you have freelance, consulting, or business income in addition to salary? (Y/N)",
+      "direction": "output",
+      "variable": "vars.has_business_income"
+    },
+    {
+      "id": "has_multiple_properties",
+      "type": "boolean",
+      "label": "Did you own more than one house property during FY 2025-26? (Y/N)",
+      "direction": "output",
+      "variable": "vars.has_multiple_properties"
+    },
+    {
+      "id": "has_foreign_assets",
+      "type": "boolean",
+      "label": "Do you hold foreign assets or earn foreign income? (Y/N)",
+      "direction": "output",
+      "variable": "vars.has_foreign_assets"
+    },
+    {
+      "id": "is_director_or_unlisted",
+      "type": "boolean",
+      "label": "Were you a director in any company OR did you hold unlisted equity shares at any time in FY 2025-26? (Y/N)",
+      "direction": "output",
+      "variable": "vars.is_director_or_unlisted"
+    },
+    {
+      "id": "section_2_intro",
+      "type": "string",
+      "label": "Section 2 — Additional Deductions (All Optional)",
+      "direction": "input",
+      "value": {
+        "kind": "literal",
+        "value": "Add anything you paid separately that is NOT already on your Form 16 (LIC premiums you paid directly, PPF deposits outside the employer, donations, parents' medical insurance, savings interest). Leave zero to skip. Our Rules will enforce statutory caps."
+      }
+    },
+    {
+      "id": "additional_80c",
+      "type": "number",
+      "label": "Additional 80C (Rs) — LIC paid directly, PPF deposits, ELSS, home-loan principal",
+      "direction": "output",
+      "variable": "vars.additional_80c"
+    },
+    {
+      "id": "additional_80d_parents",
+      "type": "number",
+      "label": "80D — Parents medical insurance (Rs, not through employer, cap Rs 25,000 or Rs 50,000 if parents 60+)",
+      "direction": "output",
+      "variable": "vars.additional_80d_parents"
+    },
+    {
+      "id": "additional_80d_parents_senior",
+      "type": "boolean",
+      "label": "Are your parents 60 or older? (Y/N — affects 80D cap)",
+      "direction": "output",
+      "variable": "vars.additional_80d_parents_senior"
+    },
+    {
+      "id": "additional_80ccd1b",
+      "type": "number",
+      "label": "80CCD(1B) — NPS self-paid additional (Rs, cap Rs 50,000)",
+      "direction": "output",
+      "variable": "vars.additional_80ccd1b"
+    },
+    {
+      "id": "donation_80g",
+      "type": "number",
+      "label": "80G — Donations to approved funds (Rs, our calculator applies 100% — please verify eligibility per donee with your CA before filing)",
+      "direction": "output",
+      "variable": "vars.donation_80g"
+    },
+    {
+      "id": "savings_interest_80tta",
+      "type": "number",
+      "label": "80TTA — Savings account interest (Rs, cap Rs 10,000)",
+      "direction": "output",
+      "variable": "vars.savings_interest_80tta"
+    },
+    {
+      "id": "other_description",
+      "type": "string",
+      "label": "Other deduction — section name and brief description (e.g. 80E education loan)",
+      "direction": "output",
+      "variable": "vars.other_description"
+    },
+    {
+      "id": "other_amount",
+      "type": "number",
+      "label": "Other deduction amount (Rs, your responsibility to verify eligibility and cap)",
+      "direction": "output",
+      "variable": "vars.other_amount"
+    }
+  ],
+  "outcomes": [
+    {
+      "id": "submit",
+      "name": "Submit",
+      "type": "string",
+      "action": "Continue",
+      "isPrimary": true
+    }
+  ]
+}
